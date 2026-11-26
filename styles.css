@@ -746,6 +746,81 @@ button, input, select { font: inherit; color: inherit; }
 }
 .ws-q textarea:focus { outline: 2px solid var(--blue); }
 
+/* ---------- Simulasi kuis ---------- */
+.sim-setup { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-bottom: 14px; }
+.sim-side { display: grid; gap: 14px; align-content: start; }
+.sim-field { border: 1.5px solid var(--line); padding: 10px 12px 12px; margin: 0; min-width: 0; background: #fff; }
+.sim-field legend { font-family: var(--f-pixel); font-size: 10px; padding: 0 6px; background: var(--lime); border: 1.5px solid var(--line); }
+.sim-topics { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.sim-topics label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #c6cec9; cursor: pointer; font-size: 14px; line-height: 1.3; }
+.sim-topics label:hover { background: var(--mint); }
+.sim-topics label.off { color: var(--ink-3); background: #f6f6f6; }
+.sim-topics input { accent-color: var(--blue); width: 16px; height: 16px; flex: none; }
+.sim-topics small { margin-left: auto; font-family: var(--f-pixel); font-size: 9px; color: var(--ink-3); white-space: nowrap; }
+.sim-check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; margin-bottom: 8px; cursor: pointer; }
+.sim-check input { accent-color: var(--blue); margin-top: 3px; flex: none; }
+.sim-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sim-pos { font-family: var(--f-pixel); font-size: 12px; }
+.sim-timer { margin-left: auto; font-family: var(--f-pixel); font-size: 13px; background: #fff; border: 1.5px solid var(--line); padding: 2px 8px; }
+.sim-timer.low { background: #ffd9d2; color: var(--bad); }
+.sim-card { background: #fff; border: 1.5px solid var(--line); padding: 16px 18px; min-height: 220px; }
+.sim-q { margin: 0 0 14px; font-family: var(--f-display); font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+.sim-q .qn { font-family: var(--f-pixel); font-weight: 400; font-size: 11px; color: var(--blue); display: block; margin-bottom: 4px; letter-spacing: .03em; }
+.sim-opts { display: grid; gap: 8px; }
+.sim-opt {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; cursor: pointer; padding: 10px 12px; font-size: 15px; line-height: 1.4;
+  background: #fff; border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--line); transition: background .12s, transform .08s;
+}
+.sim-opt:hover { background: var(--mint); }
+.sim-opt:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
+.sim-opt .key { flex: none; width: 24px; height: 24px; display: grid; place-items: center; font-family: var(--f-pixel); font-size: 11px; border: 1.5px solid var(--line); background: var(--grey); }
+.sim-opt[aria-pressed="true"] { background: var(--lime); }
+.sim-opt[aria-pressed="true"] .key { background: var(--blue); color: #fff; }
+.sim-opt.right { background: #dff5c8; border-color: var(--good); }
+.sim-opt.right .key { background: var(--good); color: #fff; }
+.sim-opt.wrong { background: #ffe1da; border-color: var(--bad); }
+.sim-opt.wrong .key { background: var(--bad); color: #fff; }
+.sim-opt:disabled { cursor: default; }
+.sim-feedback { margin: 12px 0 0; font-size: 14px; border-left: 3px solid var(--blue); padding: 4px 0 4px 10px; }
+.sim-isian { display: grid; gap: 8px; margin-bottom: 12px; }
+.sim-isian input { width: 100%; }
+.sim-nav { flex-wrap: wrap; }
+.sim-map-wrap { margin-top: 12px; }
+.sim-map-wrap summary { cursor: pointer; font-family: var(--f-pixel); font-size: 11px; }
+.sim-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; margin-top: 8px; }
+.sim-map button { height: 30px; padding: 0; font-family: var(--f-pixel); font-size: 10px; cursor: pointer; background: #fff; border: 1.5px solid #9aa39d; }
+.sim-map button.ans { background: #c9d5ff; border-color: var(--blue); }
+.sim-map button.flag { background: #ffe58a; border-color: var(--warn); }
+.sim-map button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sim-map button.right { background: #c9f0b0; border-color: var(--good); }
+.sim-map button.wrong { background: #ffc9bf; border-color: var(--bad); }
+.sim-score { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+.sim-score .big-code { font-size: 64px; }
+.sim-score p { margin: 0; }
+.sim-review { display: grid; gap: 10px; margin-top: 12px; }
+.rv { border: 1.5px solid var(--line); background: #fff; padding: 10px 12px; font-size: 14.5px; }
+.rv.bad { border-left: 5px solid var(--bad); }
+.rv.good { border-left: 5px solid var(--good); }
+.rv .rv-q { font-weight: 600; margin: 0 0 6px; }
+.rv .rv-q small { font-family: var(--f-pixel); font-weight: 400; font-size: 10px; color: var(--blue); margin-right: 6px; }
+.rv p { margin: 3px 0 0; }
+.rv .key-isian { display: inline-block; background: var(--lime); border: 1px solid var(--line); padding: 0 6px; font-weight: 600; }
+
+/* Kuis per bab */
+.cq .q-card { padding: 10px 12px; }
+.cq .q-explain .key-isian { display: inline-block; background: var(--lime); border: 1px solid var(--line); padding: 0 6px; font-weight: 600; margin-top: 4px; }
+.cq-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+.cq-badge { font-family: var(--f-pixel); font-size: 10px; padding: 2px 8px; border: 1.5px solid var(--line); }
+.cq-badge.yes { background: var(--lime); }
+.cq-badge.no { background: #eee; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .sim-setup { grid-template-columns: 1fr; }
+  .sim-nav .bevel-btn { flex: 1 1 auto; justify-content: center; }
+  #simFinish { margin-left: 0 !important; }
+  .sim-card { padding: 12px; }
+}
+
 /* Footer */
 .foot { padding: 30px 0 30px; }
 .foot .note { font-size: 13px; text-align: center; }

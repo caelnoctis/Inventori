@@ -931,61 +931,6 @@
     });
   });
 
-  /* ================= QUIZ ================= */
-  safe("quiz", () => {
-    const QUIZ = [
-      ["Inventori tergolong tes …", ["Performa tipikal", "Performa maksimal", "Kecepatan", "Bakat khusus"], 0, "Inventori mengukur kecenderungan (performa tipikal), bukan kemampuan maksimal (Urbina, 2004)."],
-      ["Inventori pertama untuk menilai kepribadian individu adalah …", ["MMPI (1943)", "Woodworth Personal Data Sheet (1917)", "EPPS (1953)", "Rorschach (1921)"], 1, "Woodworth Personal Data Sheet (1917), dipakai pertama kali untuk kepentingan Perang Dunia I."],
-      ["Berpura-pura memberi kesan buruk dalam self report disebut …", ["Faking good", "Social desirability", "Faking bad", "Acquiescence"], 2, "Faking good = kesan baik; faking bad = kesan buruk."],
-      ["Format yang jumlah skor totalnya selalu tetap adalah …", ["Normatif", "Ipsatif", "Likert", "Benar-salah"], 1, "Format ipsatif memakai pilihan paksa atau peringkat, sehingga total skor selalu tetap."],
-      ["Pada aitem unfavorable, jawaban 'sangat tidak setuju' diberi nilai …", ["1", "3", "5", "0"], 2, "Aitem unfavorable diberi nilai 5 untuk 'sangat tidak setuju'."],
-      ["Jumlah seluruh skor kategori RMIB yang benar adalah …", ["78", "210", "702", "90"], 2, "9 daftar × 78 = 702. Bila tidak 702, ada kesalahan penyalinan."],
-      ["Menurut dosen, bila dua kategori RMIB memiliki total sama, ranking ditentukan dari …", ["Rata-rata peringkat", "Kategori yang paling banyak angka terkecilnya", "Urutan abjad", "Pilihan bebas responden"], 1, "Materi dosen: ranking dipilih dari kolom yang paling banyak angka terkecilnya."],
-      ["Ranking kelompok B RMIB dimasukkan ke form skoring mulai dari …", ["Baris Out", "Kotak bertanda bintang (baris Me)", "Baris Med", "Kolom Total"], 1, "Kelompok A sesuai aslinya; B mulai dari tanda bintang (baris Me), dan seterusnya bergeser satu."],
-      ["Skor mentah satu kebutuhan EPPS dihitung dengan …", ["A di kolom k + B di baris k", "A di baris k + B di kolom k", "Jumlah sel diagonal", "Jumlah semua jawaban A"], 1, "r (A di baris k) + c (B di kolom k), sel bergaris merah (diagonal) diabaikan. Rentang 0–28."],
-      ["Menurut materi dosen, konsistensi EPPS di bawah berapa dianggap meragukan?", ["5", "8", "10", "15"], 2, "Konsistensi di bawah 10 meragukan dan tidak perlu diinterpretasi (Edwards memakai ≥ 11)."],
-      ["Pada lembar PAPI-I, total skor roles (G, L, I, T, V, S, R, D, C, E) harus …", ["45", "90", "20", "28"], 0, "Roles = 45 dan needs = 45, sehingga total 90."],
-      ["Waktu pengerjaan DISC asli (24 item) menurut materi dosen adalah …", ["7 menit", "20 menit", "45 menit", "60 menit"], 0, "DISC asli 24 item dengan waktu 7 menit."],
-      ["Grafik DISC yang memakai skor Change (M − L) adalah …", ["Grafik I (Mask)", "Grafik II (Core)", "Grafik III (Mirror)", "Semua grafik"], 2, "Grafik I memakai M, grafik II memakai L, grafik III memakai Change."],
-      ["Skor SDS: R 18, I 35, A 22, S 30, E 15, C 20. Kode Hollandnya …", ["IAS", "ISA", "SIA", "RIC"], 1, "Tiga skor tertinggi berurutan: I (35), S (30), A (22)."],
-      ["Julukan tipe Enterprising pada heksagon Holland adalah …", ["The Thinkers", "The Helpers", "The Persuaders", "The Organizers"], 2, "R Do-ers, I Thinkers, A Creators, S Helpers, E Persuaders, C Organizers."],
-      ["Fungsi dominan tipe INTJ adalah …", ["Te", "Ne", "Ni", "Ti"], 2, "J membuat T diekstraversikan (Te). Tipe I → dominan fungsi yang diintroversikan: Ni."],
-      ["Faktor HEXACO yang tidak ada di Big Five adalah …", ["Emotionality", "Honesty-Humility", "Openness", "Agreeableness"], 1, "HEXACO menambahkan Honesty-Humility; Neuroticism menjadi Emotionality."],
-      ["Koefisien reliabilitas untuk aitem dikotomis seperti ASRI adalah …", ["Alfa Cronbach", "KR-20", "Tes ulang saja", "Korelasi aitem-total"], 1, "KR-20 untuk aitem dikotomis; alfa Cronbach untuk aitem berjenjang (ESLI, YA-SSI)."],
-      ["Tahap Erikson yang menjadi dasar EIS adalah …", ["Intimacy vs Isolation", "Industry vs Inferiority", "Identity vs Confusion", "Trust vs Mistrust"], 2, "Tahap kelima (remaja): ego identity vs identity diffusion."],
-      ["Dua belas aitem pertama YA-SSI …", ["Diberi bobot ganda", "Dibalik skornya", "Tidak diberi skor", "Hanya untuk faktor keluarga"], 2, "Aitem 1–12 berfungsi sebagai informasi pengantar tentang jaringan sosial responden."],
-    ];
-    const quiz = $("#quiz");
-    if (!quiz) return;
-    quiz.innerHTML = QUIZ.map((q, i) => `
-      <div class="q-card"><fieldset>
-        <legend><span class="qn">${String(i + 1).padStart(2, "0")}</span>${q[0]}</legend>
-        <div class="q-opts">${q[1].map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join("")}</div>
-        <p class="q-explain">${q[3]}</p>
-      </fieldset></div>`).join("");
-    const lede = $("#kuis .lede");
-    if (lede) lede.textContent = `${QUIZ.length} soal singkat dari materi di atas. Pilih jawaban, lalu tekan Periksa.`;
-    $("#quizCheck").addEventListener("click", () => {
-      let s = 0;
-      QUIZ.forEach((q, i) => {
-        $$(`input[name="q${i}"]`, quiz).forEach((inp) => {
-          const lab = inp.closest("label");
-          lab.classList.remove("right", "wrong");
-          if (Number(inp.value) === q[2]) lab.classList.add("right");
-          else if (inp.checked) lab.classList.add("wrong");
-          if (inp.checked && Number(inp.value) === q[2]) s++;
-        });
-      });
-      quiz.classList.add("checked");
-      $("#quizScore").textContent = `Skor: ${s} / ${QUIZ.length}`;
-    });
-    $("#quizReset").addEventListener("click", () => {
-      quiz.reset(); quiz.classList.remove("checked");
-      $$("label", quiz).forEach((l) => l.classList.remove("right", "wrong"));
-      $("#quizScore").textContent = "";
-    });
-  });
-
   /* ================= TASKBAR / START MENU ================= */
   safe("taskbar", () => {
     const sections = $$("section.chapter");
