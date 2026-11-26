@@ -251,18 +251,39 @@ window.QUIZ_BANK = {
     ],
   },
 
-  /* ===== Belum diajarkan (kuis per bab saja, tidak masuk simulasi) ===== */
   disc: {
-    name: "DISC", short: "DISC", taught: false,
+    name: "DISC · Dominance, Influence, Steadiness, Compliance", short: "DISC", taught: true,
     items: [
-      ["Model DISC diperkenalkan oleh William Moulton Marston dalam buku …", ["Emotions of Normal People (1928)", "Explorations in Personality", "Psychological Types", "The H Factor"], 0, "Marston, Emotions of Normal People (1928)."],
-      ["Alat tes DISC dikembangkan oleh Walter V. Clarke pada tahun …", ["1956", "1928", "1962", "1917"], 0, "Materi dosen: Clarke 1956."],
-      ["Jumlah item DISC asli dan waktunya menurut materi adalah …", ["24 item, 7 menit", "90 item, 45 menit", "225 item, 60 menit", "12 item, 5 menit"], 0, "24 item, 7 menit."],
-      ["Grafik DISC yang memakai skor Least (L) adalah …", ["Grafik II (Core, private self)", "Grafik I (Mask)", "Grafik III (Mirror)", "Grafik IV"], 0, "Grafik 1 Most = Mask; Grafik 2 Least = Core; Grafik 3 Change = Mirror."],
-      ["Skor Change pada DISC dihitung dengan …", ["Most dikurangi Least", "Least dikurangi Most", "Most ditambah Least", "Most dikali 2"], 0, "Change = M − L."],
-      ["Dimensi DISC dengan dorongan “menjadi stabil dan konsisten” adalah …", ["Steadiness", "Dominance", "Influence", "Compliance"], 0, "Steadiness."],
+      ["Model DISC diperkenalkan oleh William Moulton Marston dalam buku …", ["Emotions of Normal People (1928)", "Explorations in Personality", "Psychological Types", "The H Factor of Personality"], 0, "Marston, Emotions of Normal People (1928).", "Emotions of Normal People"],
+      ["Walaupun teorinya dari Marston, alat tes DISC baru dikembangkan oleh Walter V. Clarke pada tahun …", ["1956", "1928", "1962", "1917"], 0, "Materi dosen: Walter V. Clarke, 1956."],
+      ["Seperti tes IQ, DISC pertama kali digunakan untuk kepentingan …", ["Militer (penerimaan tentara AS menjelang Perang Dunia II)", "Pendidikan anak usia dini", "Diagnosis klinis depresi", "Konseling pernikahan"], 0, "DISC awalnya dipakai militer dalam penerimaan tentara AS menjelang PD II, lalu untuk rekrutmen umum."],
+      ["Jumlah item DISC asli dan waktu pengerjaannya menurut materi adalah …", ["24 item, 7 menit", "90 item, 45 menit", "225 item, 60 menit", "12 item, 5 menit"], 0, "24 item, 7 menit."],
+      ["Intensi dasar dimensi Dominance adalah …", ["To overcome (mengatasi sesuatu)", "To persuade (membujuk)", "To support (memberi dukungan)", "To avoid trouble (menghindari masalah)"], 0, "Catatan kelas: D = to overcome.", "To overcome"],
+      ["Intensi dasar dimensi Influence adalah …", ["To persuade (membujuk dan meyakinkan)", "To overcome", "To support", "To avoid trouble"], 0, "Catatan kelas: I = to persuade.", "To persuade"],
+      ["Intensi dasar dimensi Steadiness adalah …", ["To support (memberikan dukungan)", "To persuade", "To overcome", "To avoid trouble"], 0, "Catatan kelas: S = to support.", "To support"],
+      ["Intensi dasar dimensi Compliance adalah …", ["To avoid trouble (menghindari masalah)", "To support", "To overcome", "To persuade"], 0, "Catatan kelas: C = to avoid trouble.", "To avoid trouble"],
+      ["Dimensi DISC dengan dorongan “mengontrol dan meraih tujuan atau target” adalah …", ["Dominance", "Influence", "Steadiness", "Compliance"], 0, "D: dorongan mengontrol dan meraih tujuan."],
+      ["Dimensi DISC dengan dorongan “memengaruhi, berekspresi, dan didengarkan” adalah …", ["Influence", "Dominance", "Steadiness", "Compliance"], 0, "I: dorongan memengaruhi, berekspresi, didengarkan."],
+      ["Dimensi DISC dengan dorongan “menjadi stabil dan konsisten” adalah …", ["Steadiness", "Dominance", "Influence", "Compliance"], 0, "S: stabil dan konsisten."],
+      ["Dimensi DISC dengan dorongan “menjadi benar, pasti, dan aman” adalah …", ["Compliance", "Steadiness", "Dominance", "Influence"], 0, "C: benar, pasti, aman."],
+      ["Ciri umum langsung, tegas, ego tinggi, problem solver, risk taker, dan self starter termasuk dimensi …", ["Dominance", "Influence", "Steadiness", "Compliance"], 0, "Ciri umum D."],
+      ["Ciri umum antusias, percaya diri, optimis, persuasif, bicara aktif, impulsif, dan emosional termasuk dimensi …", ["Influence", "Dominance", "Steadiness", "Compliance"], 0, "Ciri umum I."],
+      ["Ciri umum pendengar yang baik, stabil, dapat diprediksi, memahami orang lain, dan bersahabat termasuk dimensi …", ["Steadiness", "Influence", "Compliance", "Dominance"], 0, "Ciri umum S."],
+      ["Ciri umum akurat, analitis, cermat, hati-hati, fact finder, standar kerja tinggi, dan sistematis termasuk dimensi …", ["Compliance", "Steadiness", "Dominance", "Influence"], 0, "Ciri umum C."],
+      ["Jumlah grafik dalam hasil DISC adalah …", ["3", "2", "4", "1"], 0, "Ada 3 grafik: Most (public self), Least (core private self), Change (mirror perceived self)."],
+      ["Grafik Most dalam DISC disebut public self, yang menggambarkan …", ["Topeng, yaitu diri yang ditampilkan ke orang lain", "Diri yang sesungguhnya", "Bagaimana orang lain menilai dia", "Perilaku masa kecil"], 0, "Catatan kelas: Most = topeng (mask, public self).", "Topeng (mask)"],
+      ["Grafik Least dalam DISC disebut core private self. Menurut penjelasan di kelas, grafik ini menggambarkan …", ["Bagaimana orang lain menilai dia", "Topeng yang dipakai", "Diri yang sesungguhnya", "Gaya belajar"], 0, "Catatan kelas: Least = bagaimana orang lain menilai dia. (PDF ringkasan: perilaku saat tertekan.)"],
+      ["Grafik Change (mirror, perceived self) menggambarkan …", ["Diri yang sesungguhnya", "Topeng", "Bagaimana orang lain menilai dia", "Tekanan lingkungan"], 0, "Catatan kelas: Change = diri sendiri yang sesungguhnya.", "Diri yang sesungguhnya"],
+      ["Bila pola grafik seseorang (misalnya D dan C menonjol) sama di ketiga grafik DISC, artinya …", ["Ia tidak membawa topengnya ke mana-mana", "Hasil tesnya tidak valid", "Ia sedang tertekan berat", "Ia salah menghitung skor"], 0, "Catatan kelas: pola sama di tiga grafik = tidak membawa topeng ke mana-mana."],
+      ["Skor Change pada DISC dihitung dengan …", ["Most dikurangi Least", "Least dikurangi Most", "Most ditambah Least", "Most dikali 2"], 0, "Change = M − L; bisa bernilai negatif bila L lebih besar."],
+      ["Pada lembar skoring DISC, total kolom Most dan Least masing-masing harus …", ["24", "48", "90", "12"], 0, "Jumlah pilihan M = 24, L = 24."],
+      ["Dalam setiap kelompok DISC, subjek memilih …", ["Satu pernyataan paling menggambarkan diri (Most) dan satu paling tidak menggambarkan (Least)", "Semua pernyataan yang cocok", "Ranking 1–4", "Skala 1–5 untuk tiap kata"], 0, "Pilih 1 Most dan 1 Least dari 4 pernyataan."],
+      ["Menurut materi dosen, DISC lebih tepat disebut sebagai …", ["Instrumen atau profil, bukan tes", "Tes inteligensi", "Tes proyektif", "Tes bakat"], 0, "DISC: instrumen/profil, tidak ada benar-salah, hanya valid untuk individu normal, hasilnya confidential."],
+      ["DISC hanya valid untuk …", ["Individu yang normal", "Anak di bawah 12 tahun", "Pasien psikiatrik", "Lansia"], 0, "Materi dosen: DISC hanya akan valid untuk individu yang normal."],
     ],
   },
+
+  /* ===== Belum diajarkan (kuis per bab saja, tidak masuk simulasi) ===== */
   holland: {
     name: "Holland (RIASEC)", short: "RIASEC", taught: false,
     items: [
